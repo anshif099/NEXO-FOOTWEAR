@@ -1,0 +1,95 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore the five NEXO Footwear collections, from Classic to Ladies.">
+  <meta name="theme-color" content="#f8faff">
+  <title>NEXO Footwear | Collections</title>
+  <link rel="icon" href="logo.png">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="catalog.js"></script>
+  <script defer src="store.js"></script>
+</head>
+<body id="top">
+  <header class="top">
+    <a class="brand" href="#top" aria-label="NEXO Footwear home"><img src="logo.png" alt="NEXO"><span>FOOTWEAR</span></a>
+    <nav aria-label="Main navigation"><a href="#about">About NEXO</a><a class="pill" href="#collection">Explore footwear</a></nav>
+  </header>
+  <main>
+    <section class="hero" id="showcase" aria-label="Featured products" aria-roledescription="carousel">
+      <div class="showcase-stage" id="showcase-stage"></div>
+      <div class="showcase-controls" role="group" aria-label="Carousel controls">
+        <button type="button" id="previous-slide" aria-label="Previous product">‹</button>
+        <div id="slide-picker" role="group" aria-label="Choose a collection"></div>
+        <button type="button" id="next-slide" aria-label="Next product">›</button>
+        <button type="button" id="toggle-motion">Pause</button>
+      </div>
+      <span id="slide-status" class="visually-hidden" aria-live="off"></span>
+    </section>
+    <section class="catalog-intro" id="collection" aria-labelledby="collection-title">
+      <p class="eyebrow">THE NEXO SHOP</p>
+      <div class="catalog-heading">
+        <h2 id="collection-title">Find your <em>pair.</em></h2>
+        <label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Search by item code" aria-label="Search by item code" inputmode="numeric"></label>
+      </div>
+      <nav class="collection-nav" id="collection-nav" aria-label="Jump to a collection"></nav>
+      <p role="status" id="count"></p>
+    </section>
+    <div id="products"></div>
+    <p id="empty" class="empty" hidden>No footwear matches that item code.</p>
+
+    <section class="about" id="about" aria-labelledby="about-title">
+      <img src="nexo-illustration.jpg" alt="Line illustration of a pair of lace-up shoes viewed from above" loading="lazy">
+      <div>
+        <p class="eyebrow">SINCE 2012</p>
+        <h2 id="about-title">NEXO Footwear</h2>
+        <p>Founded in Calicut in 2012, NEXO brings together footwear makers to manufacture, market, and distribute polyurethane footwear.</p>
+      </div>
+    </section>
+    <section class="location" id="location" aria-labelledby="location-title">
+      <div class="location-copy">
+        <p class="eyebrow">REACH US</p>
+        <h2 id="location-title">Find NEXO</h2>
+        <address>NEXO Footwear Pvt. Ltd.<br>Palakkulam, Kolathara (P.O.)<br>Calicut – 673 655, Kerala, India</address>
+        <a class="primary" href="https://www.google.com/maps/dir/?api=1&amp;destination=Nexo+Footwear+Pvt+Ltd%2C+Palakkulam%2C+Kolathara%2C+Calicut%2C+Kerala">Get directions</a>
+      </div>
+      <iframe class="location-map" title="Map of NEXO Footwear in Palakkulam, Kolathara" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Nexo%20Footwear%20Pvt%20Ltd%2C%20Palakkulam%2C%20Kolathara%2C%20Calicut%2C%20Kerala&amp;z=15&amp;output=embed"></iframe>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-columns">
+      <div>
+        <a class="brand" href="#top" aria-label="NEXO Footwear home"><img src="logo.png" alt="NEXO"><span>FOOTWEAR</span></a>
+        <p>Footwear made and distributed under the NEXO name since 2012.</p>
+      </div>
+      <div>
+        <h2>Reach us</h2>
+        <address>NEXO Footwear Pvt. Ltd.<br>Palakkulam, Kolathara (P.O.)<br>Calicut – 673 655, Kerala, India</address>
+        <a href="tel:+914952422466">0495-2422466</a>
+        <a href="mailto:nexofootwear@gmail.com">nexofootwear@gmail.com</a>
+      </div>
+      <div>
+        <h2>Quick links</h2>
+        <nav aria-label="Footer navigation">
+          <a href="#top">Home</a><a href="https://www.nexofootwear.com/products.php?id=1">Men</a><a href="https://www.nexofootwear.com/products.php?id=2">Women</a><a href="https://www.nexofootwear.com/products.php?id=3">Kids</a><a href="https://www.nexofootwear.com/new-arrivals.php">New Arrivals</a><a href="https://www.nexofootwear.com/dealers.php">Dealers</a><a href="#about">About Us</a><a href="https://www.nexofootwear.com/careers.php">Careers</a><a href="https://www.nexofootwear.com/contact.php">Contact Us</a>
+        </nav>
+      </div>
+    </div>
+    <div class="footer-bottom"><span>© 2026 Nexo. All rights reserved.</span><span>Powered by <a href="https://rainhopes.com/">Rainhopes</a></span></div>
+  </footer>
+  <dialog id="details" aria-labelledby="detail-title">
+    <form method="dialog"><button class="close" aria-label="Close product details" autofocus>×</button></form>
+    <div class="detail">
+      <img id="detail-image" alt="">
+      <div class="detail-copy">
+        <p class="eyebrow" id="detail-collection"></p>
+        <h2 id="detail-title"></h2>
+        <dl><div><dt>Item code</dt><dd id="detail-code"></dd></div><div id="color-row" hidden><dt>Color</dt><dd id="detail-color"></dd></div></dl>
+        <div class="variants" id="variants" role="group" aria-label="Available colors"></div>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>
+
