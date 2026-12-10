@@ -1,4 +1,6 @@
-﻿:root {
+﻿@import url("https://fonts.googleapis.com/css2?family=Questrial&family=Raleway:wght@700&display=swap");
+
+:root {
   color-scheme: light;
   --paper: #f8faff;
   --ink: #11183d;
@@ -17,10 +19,11 @@ a { color: inherit; text-decoration: none; }
 [hidden] { display: none !important; }
 :focus-visible { outline: 2px solid #2043d1; outline-offset: 4px; }
 h1, h2, p { margin-top: 0; }
-h1, h2 { font-weight: 500; letter-spacing: -.073em; line-height: .94; }
-h1 { font-size: clamp(3.5rem, 7vw, 8.3rem); margin-bottom: 1.5rem; }
-h2 { font-size: clamp(2.7rem, 6vw, 6.7rem); margin-bottom: 0; }
-em { font: italic 1em Georgia, serif; letter-spacing: -.085em; color: #183bc9; }
+h1, h2 { font-family: Raleway, Arial, sans-serif; font-size: 34px; font-weight: 700; letter-spacing: -.035em; line-height: 1.1; }
+h1 { margin-bottom: 1.5rem; }
+h2 { margin-bottom: 0; }
+p { font-family: Questrial, Arial, sans-serif; font-size: 16px; }
+em { color: #183bc9; }
 .top, footer {
   display: flex;
   align-items: center;
@@ -38,7 +41,7 @@ nav a:hover { text-decoration: underline; text-underline-offset: .25rem; }
 .pill { border: 1px solid #c1cef8; }
 .primary { background: var(--blue); color: white; padding-inline: 1.25rem; transition: background .2s, transform .2s; }
 .primary:hover { background: #17309a; transform: translateY(-3px); }
-.eyebrow { color: #223a98; font-size: .78rem; letter-spacing: .16em; font-weight: bold; margin: 0 0 1rem; }
+.eyebrow { color: #223a98; letter-spacing: .16em; font-weight: bold; margin: 0 0 1rem; }
 .catalog-intro { padding: clamp(3rem, 7vw, 7rem) var(--pad) 1.25rem; }
 .catalog-heading { display: flex; align-items: end; justify-content: space-between; gap: 1.25rem; }
 .search { display: flex; align-items: center; gap: .5rem; padding: .55rem .8rem; border: 1px solid #c1cef8; border-radius: 100px; background: #ffffff; }
@@ -47,7 +50,7 @@ nav a:hover { text-decoration: underline; text-underline-offset: .25rem; }
 .collection-nav { margin-top: 1.35rem; gap: .55rem; }
 .collection-nav a, .variants button { border: 1px solid #c1cef8; border-radius: 100px; padding: .5rem .85rem; background: transparent; }
 .collection-nav a:hover, .variants button:hover { background: #e6edff; text-decoration: none; }
-#count { color: var(--muted); font-size: .9rem; margin: 1rem 0 0; }
+#count { color: var(--muted); margin: 1rem 0 0; }
 .empty { margin: 0 var(--pad) 3rem; }
 .collection { padding: 0 var(--pad) clamp(3rem, 6vw, 6rem); margin-top: 1.6rem; scroll-margin-top: 1.25rem; }
 .collection-cover { display: grid; grid-template-columns: 1fr 1fr; overflow: hidden; min-height: clamp(15rem, 32vw, 29rem); background: var(--tone); border-radius: 1.1rem; margin-bottom: 1.3rem; }
@@ -59,7 +62,6 @@ nav a:hover { text-decoration: underline; text-underline-offset: .25rem; }
 .collection-cover button:hover img { scale: 1.27; rotate: -3deg; }
 #products.searching .collection-cover { display: block; min-height: 0; }
 #products.searching .collection-copy { padding: 1.25rem; }
-#products.searching .collection-copy h2 { font-size: clamp(1.75rem, 4vw, 3rem); }
 #products.searching .collection-cover button, #products.searching .collection-cover .eyebrow, #products.searching .caption { display: none; }
 .collection:nth-child(even) .collection-copy { grid-column: 2; grid-row: 1; }
 .collection:nth-child(even) .collection-cover button { grid-column: 1; grid-row: 1; }
@@ -81,7 +83,6 @@ body:has(dialog[open]) { overflow: hidden; }
 .detail { display: grid; grid-template-columns: 1.1fr 1fr; }
 .detail img { width: 100%; aspect-ratio: 1; object-fit: contain; background: white; }
 .detail-copy { align-self: center; padding: 2rem 1.5rem; }
-.detail h2 { font-size: clamp(2.3rem, 5vw, 4.2rem); }
 .detail dl { margin: 1.25rem 0; }
 .detail dl div { border-top: 1px solid var(--line); padding: .65rem 0; }
 .detail dt { color: var(--muted); font-size: .88rem; }
@@ -97,12 +98,11 @@ body:has(dialog[open]) { overflow: hidden; }
   .catalog-heading { align-items: start; flex-direction: column; margin-bottom: .75rem; }
   .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .collection-cover { min-height: 13rem; }
-  .collection-cover h2 { font-size: clamp(1.9rem, 7vw, 3.4rem); }
   .collection-cover .eyebrow { margin-bottom: .5rem; }
   .collection-cover .collection-copy { grid-column: 1; }
   .collection:nth-child(even) .collection-cover .collection-copy { grid-column: 1; }
   .collection:nth-child(even) .collection-cover button { grid-column: 2; }
-  .collection-copy p:last-child { font-size: .92rem; margin-top: .65rem; }
+  .collection-copy p:last-child { margin-top: .65rem; }
   .detail { grid-template-columns: 1fr; }
   .detail img { max-height: 43dvh; }
   .detail-copy { padding: 1.2rem; }
@@ -122,7 +122,7 @@ address { font-style: normal; line-height: 1.6; }
 .location-map { display: block; width: 100%; min-height: 21rem; border: 2px solid #adc4fb; border-radius: 1rem; box-shadow: 0 1rem 2.5rem #163b851a; }
 .site-footer { display: block; background: #101d55; color: #f5f7ff; border-top: .3rem solid #e12655; padding: 2.6rem var(--pad) 1.25rem; }
 .footer-columns { display: grid; grid-template-columns: .9fr 1fr 1.1fr; gap: 2rem; }
-.footer-columns h2 { font-size: 1.15rem; font-weight: 700; letter-spacing: 0; margin: 0 0 .8rem; }
+.footer-columns h2 { font-weight: 700; letter-spacing: 0; margin: 0 0 .8rem; }
 .footer-columns p, .footer-columns address { color: #d9e3ff; }
 .footer-columns p { margin: .85rem 0 0; max-width: 32ch; line-height: 1.5; }
 .footer-columns address { margin-bottom: .5rem; }
