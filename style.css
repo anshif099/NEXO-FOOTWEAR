@@ -152,27 +152,46 @@ address { font-style: normal; line-height: 1.6; }
 }
 html { scroll-padding-top: 5.5rem; }
 .hero { position: relative; background: #ebf1ff; }
-.showcase-stage { display: grid; min-height: clamp(25rem, 68svh, 48rem); }
+.showcase-stage { display: grid; min-height: clamp(23rem, 42vw, 48rem); }
 .showcase-product {
-  display: grid;
-  place-items: center;
+  position: relative;
   width: 100%;
-  padding: 4rem 0 2rem;
+  padding: 0;
   border: 0;
   overflow: hidden;
   isolation: isolate;
   background: radial-gradient(ellipse at center, #ffffff 0%, var(--tone) 70%);
 }
 .showcase-product:focus-visible { outline-offset: -5px; }
-.showcase-product img {
+.showcase-photo {
+  position: absolute;
+  inset: 0;
   display: block;
-  width: min(92%, 36rem, 62svh);
-  height: auto;
-  mix-blend-mode: multiply;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 68%;
   animation: drift-in .65s ease-out both;
-  transition: transform .35s ease;
 }
-.showcase-product:hover img { transform: scale(1.05); }
+.showcase-fallback .showcase-photo { object-fit: contain; object-position: 75% center; mix-blend-mode: multiply; }
+.showcase-brand {
+  position: absolute;
+  z-index: 1;
+  left: clamp(1rem, 12vw, 15rem);
+  top: 51%;
+  transform: translateY(-50%);
+  display: grid;
+  justify-items: center;
+  gap: .25rem;
+  padding: .65rem 1rem .8rem;
+  border-radius: .75rem;
+  background: #fffffff0;
+  color: #9f123c;
+  font: 700 clamp(1rem, 2vw, 1.85rem)/1.1 Raleway, Arial, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: .13em;
+}
+.showcase-brand img { display: block; width: clamp(4.25rem, 10vw, 9rem); height: auto; }
 .showcase-controls {
   display: flex;
   justify-content: center;
@@ -199,8 +218,8 @@ html { scroll-padding-top: 5.5rem; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 @media (max-width: 660px) {
   .top { inset: .55rem .65rem auto; }
-  .showcase-stage { min-height: clamp(19rem, 88vw, 26rem); }
-  .showcase-product { padding: 4.25rem 0 .75rem; }
-  .showcase-product img { width: min(90%, 23rem); }
+  .showcase-stage { min-height: clamp(17rem, 67vw, 25rem); }
+  .showcase-photo { object-position: 69% 70%; }
+  .showcase-brand { top: auto; bottom: .7rem; left: .7rem; transform: none; padding: .4rem .6rem; }
   #slide-picker { order: -1; flex-basis: 100%; }
 }

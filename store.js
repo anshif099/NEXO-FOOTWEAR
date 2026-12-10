@@ -120,7 +120,6 @@ render();
 const showcase = document.querySelector('#showcase');
 const stage = document.querySelector('#showcase-stage');
 const picker = document.querySelector('#slide-picker');
-const motionButton = document.querySelector('#toggle-motion');
 const status = document.querySelector('#slide-status');
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const slides = collections.map(collection => {
@@ -130,11 +129,14 @@ const slides = collections.map(collection => {
   button.className = 'showcase-product';
   button.style.setProperty('--tone', collection.tone);
   button.setAttribute('aria-label', 'View ' + collection.name + ' item ' + item.code);
-  const image = document.createElement('img');
-  image.alt = '';
-  image.src = item.image;
-  image.width = image.height = 1000;
-  button.append(image);
+  button.innerHTML = '<img class="showcase-photo" alt=""><span class="showcase-brand" aria-hidden="true"><img src="logo.png" alt=""><span></span></span>';
+  const image = button.querySelector('.showcase-photo');
+  image.src = 'banners/' + collection.id + '.jpg';
+  image.addEventListener('error', () => {
+    button.classList.add('showcase-fallback');
+    image.src = item.image;
+  }, { once: true });
+  button.querySelector('.showcase-brand span').textContent = collection.name.replace(/^Nexo /, '');
   button.addEventListener('click', () => openProduct(item));
   stage.append(button);
   return button;
@@ -171,14 +173,12 @@ function selectSlide(index) {
 
 function setPlaying(value) {
   playing = value;
-  motionButton.textContent = playing ? 'Pause' : 'Play';
   status.setAttribute('aria-live', playing ? 'off' : 'polite');
   scheduleSlide();
 }
 
 document.querySelector('#previous-slide').addEventListener('click', () => selectSlide(current - 1));
 document.querySelector('#next-slide').addEventListener('click', () => selectSlide(current + 1));
-motionButton.addEventListener('click', () => setPlaying(!playing));
 showcase.addEventListener('pointerenter', event => {
   if (event.pointerType !== 'mouse') return;
   hovered = true;
