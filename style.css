@@ -56,7 +56,7 @@ nav a:hover { text-decoration: underline; text-underline-offset: .25rem; }
 .collection-cover { display: grid; grid-template-columns: 1fr 1fr; overflow: hidden; min-height: clamp(15rem, 32vw, 29rem); background: var(--tone); border-radius: 1.1rem; margin-bottom: 1.3rem; }
 .collection-copy { align-self: center; padding: clamp(1.25rem, 5vw, 5rem); }
 .collection-copy p:last-child { margin: 1rem 0 0; color: #474c40; line-height: 1.55; }
-.collection-cover button { min-width: 0; position: relative; isolation: isolate; overflow: hidden; border: 0; background: transparent; padding: 0; }
+.collection-cover button { min-width: 0; position: relative; isolation: isolate; overflow: hidden; border: 0; background: var(--tone); padding: 0; }
 .collection-cover button:focus-visible { outline-offset: -5px; }
 .collection-cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; scale: 1.17; transition: scale .55s, rotate .55s; }
 .collection-cover button:hover img { scale: 1.27; rotate: -3deg; }
@@ -139,18 +139,14 @@ address { font-style: normal; line-height: 1.6; }
 }
 
 .top {
-  position: fixed;
-  z-index: 5;
-  inset: .85rem var(--pad) auto;
+  margin: .85rem var(--pad);
   padding: .55rem clamp(.7rem, 2vw, 1.5rem);
   min-height: 3.8rem;
   border: 1px solid #dce3fa;
   border-radius: 1.25rem;
   background: #fffffff2;
-  backdrop-filter: blur(14px);
   box-shadow: 0 .5rem 1.8rem #20397e1c;
 }
-html { scroll-padding-top: 5.5rem; }
 .hero { position: relative; background: #ebf1ff; }
 .showcase-stage { display: grid; min-height: clamp(23rem, 42vw, 48rem); }
 .showcase-product {
@@ -217,7 +213,7 @@ html { scroll-padding-top: 5.5rem; }
 #previous-slide, #next-slide { font-size: 1.2rem; line-height: 1; min-width: 2.25rem; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 @media (max-width: 660px) {
-  .top { inset: .55rem .65rem auto; }
+  .top { margin: .55rem .65rem; }
   .showcase-stage { min-height: clamp(17rem, 67vw, 25rem); }
   .showcase-photo { object-position: 69% 70%; }
   .showcase-brand { top: auto; bottom: .7rem; left: .7rem; transform: none; padding: .4rem .6rem; }
